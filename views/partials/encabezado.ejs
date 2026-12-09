@@ -1,0 +1,30 @@
+<header class="encabezado">
+    <div class="encabezado-container">
+        <h1 class="titulo-sitio">Sistema de Reservas de Salas</h1>
+        <nav class="navegacion">
+            <a href="/" class="boton boton-terciario">Inicio</a>
+            <a href="/reservas" class="boton boton-terciario">Ver Reservas</a>
+            <% if (usuario) { %>
+                <a href="/estado" class="boton boton-terciario">Estado API</a>
+                <a href="/reservas/nueva" class="boton boton-primario">+ Nueva Reserva</a>
+                <% } %>
+                    <div class="navegacion-auth">
+                        <% if (usuario) { %>
+                            <span class="usuario-badge">Sesión: <%= usuario.email %></span>
+                            <form action="/auth/salir" method="post">
+                                <button type="submit" class="boton boton-cerrar-sesion">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                        stroke-width="1.5" stroke="currentColor" class="size-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m3 0 3-3m0 0-3-3m3 3H9" />
+                                    </svg>
+                                    <span>Cerrar sesión</span></button>
+                            </form>
+                            <% } else { %>
+                                <a href="/auth/login" class="boton boton-secundario">Iniciar sesión</a>
+                                <a href="/auth/registro" class="boton boton-primario">Crear cuenta</a>
+                                <% } %>
+                    </div>
+        </nav>
+    </div>
+</header>

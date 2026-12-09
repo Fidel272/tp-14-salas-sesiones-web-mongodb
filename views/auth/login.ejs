@@ -1,0 +1,37 @@
+<section class="auth-wrapper">
+    <div class="auth-card auth-login">
+        <div class="auth-header">
+            <span class="auth-tag">Acceso existente</span>
+            <h1>Iniciar sesión</h1>
+            <p class="auth-subtitulo">Ingresá con tu correo y contraseña para administrar tus reservas.</p>
+        </div>
+
+        <% if (error) { %>
+            <p role="alert" class="alerta-error">
+                <%= error %>
+            </p>
+            <% } %>
+
+                <form action="/auth/login" method="post" class="auth-form">
+                    <div class="campo">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" required maxlength="254" autocomplete="username"
+                            value="<%= email %>">
+                    </div>
+
+                    <div class="campo">
+                        <label for="clave">Contraseña</label>
+                        <input id="clave" name="clave" type="password" required minlength="12"
+                            autocomplete="current-password">
+                        <p class="campo-ayuda">Usá al menos 12 caracteres. El servidor admite hasta 72 bytes; algunos
+                            caracteres ocupan más de un byte.</p>
+                    </div>
+
+                    <button type="submit" class="boton boton-primario auth-submit">Ingresar</button>
+                </form>
+
+                <p class="auth-pie">
+                    ¿Todavía no tenés cuenta? <a href="/auth/registro" class="auth-enlace">Crear una cuenta</a>
+                </p>
+    </div>
+</section>

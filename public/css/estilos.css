@@ -1,0 +1,461 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f6f8;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* =========================================
+   ENCABEZADO Y NAVEGACIÓN
+   ========================================= */
+.encabezado {
+    background-color: #1e293b;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.encabezado-container {
+    max-width: 1280px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.titulo-sitio {
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.navegacion {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.navegacion-auth {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-left: 0.75rem;
+    padding-left: 1rem;
+    border-left: 1px solid #334155;
+}
+
+.usuario-badge {
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    background: #0f172a;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #334155;
+}
+
+/* =========================================
+   SISTEMA DE BOTONES (Jerarquía Visual)
+   ========================================= */
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.boton:active {
+    transform: translateY(1px);
+}
+
+.boton:focus {
+    outline: 3px solid #38bdf8;
+    outline-offset: 2px;
+}
+
+/* 1. PRIMARIO: Acción principal (Alta visibilidad) */
+.boton-primario {
+    background-color: #0284c7;
+    color: #ffffff;
+    border-color: #0284c7;
+}
+
+.boton-primario:hover {
+    background-color: #0369a1;
+    border-color: #0369a1;
+}
+
+/* 2. SECUNDARIO: Acción alternativa (Contorno / Contraste medio) */
+.boton-secundario {
+    background-color: transparent;
+    color: #1e293b;
+    border-color: #94a3b8;
+}
+
+.boton-secundario:hover {
+    background-color: #e2e8f0;
+    border-color: #64748b;
+}
+
+/* Ajuste automático del botón secundario sobre el header oscuro */
+.encabezado .boton-secundario {
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+.encabezado .boton-secundario:hover {
+    background-color: #334155;
+    border-color: #64748b;
+}
+
+/* 3. TERCIARIO: Navegación o acciones de bajo peso (Estilo fantasma/texto) */
+.boton-terciario {
+    background-color: transparent;
+    color: #475569;
+    padding: 0.5rem 0.75rem;
+}
+
+.boton-terciario:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Ajuste automático del botón terciario sobre el header oscuro */
+.encabezado .boton-terciario {
+    color: #cbd5e1;
+}
+
+.encabezado .boton-terciario:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+/* 4. PELIGRO: Acciones destructivas (Eliminar / Cancelar reserva) */
+.boton-peligro {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #dc2626;
+}
+
+.boton-peligro:hover {
+    background-color: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL Y COMPONENTES
+   ========================================= */
+.contenedor-principal {
+    flex: 1;
+    max-width: 900px;
+    width: 100%;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.pie-pagina {
+    background-color: #e2e8f0;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #64748b;
+    margin-top: auto;
+}
+
+.solicitud-id {
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.acciones-formulario,
+.acciones-detalle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.alerta-error {
+    background: #fee2e2;
+    border-left: 4px solid #ef4444;
+    color: #991b1b;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0 4px 4px 0;
+}
+
+.lista-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.tarjeta-reserva,
+.tarjeta-detalle,
+.seccion-formulario {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1rem;
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.95rem;
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: none;
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+}
+
+/* --- Estilos para cambio de estado y confirmación de eliminación --- */
+.subtitulo-area {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.aviso-permanente {
+    color: #991b1b;
+    font-weight: 500;
+}
+
+.resumen-eliminacion {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    box-shadow: none;
+}
+
+.resumen-eliminacion p {
+    margin-bottom: 0.35rem;
+}
+
+.resumen-eliminacion p:last-child {
+    margin-bottom: 0;
+}
+
+.size-6{
+    width: 24px;
+}
+
+.boton-cerrar-sesion {
+    background-color: transparent;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 0.45rem 0.85rem;
+    font-size: 0.875rem;
+}
+
+.boton-cerrar-sesion:hover {
+    background-color: rgba(239, 68, 68, 0.14);
+    border-color: #f87171;
+    color: #fecaca;
+}
+
+.boton-cerrar-sesion:active {
+    background-color: rgba(239, 68, 68, 0.24);
+}
+
+/* =========================================
+   PANTALLAS DE AUTENTICACIÓN (LOGIN / REGISTRO)
+   ========================================= */
+.auth-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem 0 2rem;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    border: 1px solid #e2e8f0;
+}
+
+
+
+.auth-header {
+    margin-bottom: 1.5rem;
+}
+
+.auth-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #0284c7;
+    background: #e0f2fe;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+}
+
+.auth-tag-registro {
+    color: #0f766e;
+    background: #ccfbf1;
+}
+
+.auth-header h1 {
+    font-size: 1.5rem;
+    color: #0f172a;
+    line-height: 1.25;
+}
+
+.auth-subtitulo {
+    color: #64748b;
+    font-size: 0.92rem;
+    margin-top: 0.35rem;
+}
+
+.campo-ayuda {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: 0.35rem;
+    line-height: 1.4;
+}
+
+.auth-submit {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
+}
+
+/* Botón específico para registro (verde azulado / teal) */
+.boton-registro {
+    background-color: #0d9488;
+    color: #ffffff;
+    border-color: #0d9488;
+}
+
+.boton-registro:hover {
+    background-color: #0f766e;
+    border-color: #0f766e;
+}
+
+.auth-pie {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+    color: #475569;
+    text-align: center;
+}
+
+.auth-enlace {
+    color: #0284c7;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-enlace:hover {
+    text-decoration: underline;
+}
+
+.auth-registro .auth-enlace {
+    color: #0f766e;
+}
+
+/* =========================================
+   CONFIRMACIÓN DE REGISTRO
+   ========================================= */
+.auth-email-destacado {
+    color: #0f172a;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.aviso-sesion {
+    background-color: #f0fdfa;
+    border-left: 4px solid #0d9488;
+    border-radius: 0 6px 6px 0;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.5rem;
+    color: #115e59;
+    font-size: 0.9rem;
+}
+
+.acciones-confirmacion {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.acciones-confirmacion .boton {
+    width: 100%;
+    padding: 0.65rem 1rem;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   RESPONSIVE (Móviles y Tablets)
+   ========================================= */
+@media (max-width: 1024px) {
+    .encabezado-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+
+    .navegacion {
+        justify-content: center;
+    }
+
+    .navegacion-auth {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        padding-top: 0.5rem;
+        border-top: 1px solid #334155;
+        width: 100%;
+        justify-content: center;
+    }
+}

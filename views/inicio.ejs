@@ -1,0 +1,11 @@
+<section class="seccion-inicio">
+    <h2>Bienvenido al Portal de Reservas</h2>
+    <p>Desde esta plataforma podés gestionar tus solicitudes de salas de estudio en la biblioteca.</p>
+
+    <div class="acciones-inicio">
+        <a href="/reservas" class="boton">Consultar Reservas</a>
+        <% if (usuario) { %>
+            <a href="/reservas/nueva" class="boton boton-primario">+ Reservar una Sala</a>
+            <% } %>
+    </div>
+</section>
